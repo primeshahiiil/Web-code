@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>APK Vault — Fast & Secure APK Downloads</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="page">
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#" aria-label="APK Vault Home">
+        <span class="logo" aria-hidden="true">▣</span>
+        <span class="brand-text">APK Vault</span>
+      </a>
+
+      <div class="search-wrap" role="search" aria-label="Search apps">
+        <input id="search" class="search-input" type="search" placeholder="Search apps, games, or utilities" aria-label="Search apps" />
+        <button id="search-clear" class="icon-btn" aria-label="Clear search" title="Clear search" hidden>✕</button>
+      </div>
+
+      <nav class="header-actions">
+        <button id="import-btn" class="btn btn-ghost" aria-label="Import from GitHub">Import Release</button>
+        <button class="icon-btn" title="Account" aria-label="Account">👤</button>
+      </nav>
+    </div>
+
+    <div class="chips" id="chips" role="toolbar" aria-label="Categories"></div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <h1 id="hero-title" class="hero-title">Trusted APKs. Beautifully packaged.</h1>
+        <p class="hero-sub">Browse curated Android apps with fast downloads and clear info. Secure, modern, and fast to use.</p>
+        <div class="hero-cta">
+          <button class="btn btn-primary" id="cta-explore">Explore Apps</button>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="device-mockup">
+          <div class="device-screen" data-hero></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog" aria-labelledby="catalog-title">
+      <div class="section-head">
+        <h2 id="catalog-title">Popular APKs</h2>
+        <p class="muted">Handpicked selections and trending releases.</p>
+      </div>
+
+      <div id="grid" class="grid" aria-live="polite" aria-busy="false"></div>
+    </section>
+  </main>
+
+  <!-- Import Modal -->
+  <div id="import-modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="import-modal-title">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel" role="document" tabindex="-1">
+      <button class="modal-close" aria-label="Close" data-close>✕</button>
+      <div class="modal-content">
+        <h3 id="import-modal-title">Import GitHub Release</h3>
+        <p class="muted">Paste a GitHub release URL (public or private). Server will fetch release metadata and add the app.</p>
+        <label for="release-url" class="muted">Release URL</label>
+        <input id="release-url" class="search-input" type="url" placeholder="https://github.com/owner/repo/releases/latest" />
+        <div style="margin-top:8px; display:flex; gap:8px; align-items:center;">
+          <div style="flex:1"></div>
+          <button id="import-submit" class="btn btn-primary">Import</button>
+        </div>
+        <p id="import-msg" class="muted" style="margin-top:8px;"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Download Modal -->
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel" role="document" tabindex="-1">
+      <button class="modal-close" aria-label="Close dialog" data-close>✕</button>
+
+      <div class="modal-content">
+        <div class="app-summary">
+          <img id="modal-icon" alt="" class="app-icon" />
+          <div>
+            <h3 id="modal-title" class="app-name"></h3>
+            <p id="modal-meta" class="muted"></p>
+          </div>
+        </div>
+
+        <div class="progress-wrap" aria-hidden="false">
+          <div class="progress-info">
+            <span id="progress-percent" class="progress-percent">0%</span>
+            <span id="progress-text" class="muted">Preparing download</span>
+          </div>
+          <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="progress-fill" id="progress-fill"></div>
+            <div class="progress-glow" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button class="btn btn-ghost" data-close>Cancel</button>
+          <!-- This attribute will be set per-app by JS; backend supplies the real URL on import -->
+          <button id="download-now" class="btn btn-primary" data-download="DOWNLOAD_LINK" hidden>DOWNLOAD NOW</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer" aria-hidden="true">
+    <div class="footer-inner">
+      <small>© <span id="year"></span> APK Vault</small>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#" tabindex="-1">Privacy</a>
+        <a href="#" tabindex="-1">Terms</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
